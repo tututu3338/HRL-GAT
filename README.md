@@ -45,7 +45,7 @@ pip install -r requirements.txt
 
 ## Dataset Format
 
-Place graph edge-list CSV files inside `data/` (for example, `data/Email.csv`). Each row specifies an undirected edge between two node IDs (self-loops and duplicate edges are removed automatically, and nodes are relabeled to `0..N-1`; both headered and headerless CSV files are supported):
+Place graph edge-list CSV files inside `data/` (for example, `data/train_dataset.csv`, `data/val_dataset.csv`, and `data/test_dataset.csv`). Each row specifies an undirected edge between two node IDs (self-loops and duplicate edges are removed automatically, and nodes are relabeled to `0..N-1`; both headered and headerless CSV files are supported):
 
 ```csv
 source,target
@@ -61,14 +61,14 @@ source,target
 Pretrains the GAT encoder once (saved to `checkpoints/gat_pretrained.pth`), builds the ECMR candidate pool, and trains a PPO policy for each seed budget `k in {5, 10, ..., 50}`. Periodic in-training validation tracks and saves the best checkpoint per budget.
 
 ```bash
-python train.py --data-path data/Email.csv
+python train.py --data-path data/train_dataset.csv
 ```
 
 Optional customization example:
 
 ```bash
 python train.py \
-  --data-path data/Email.csv \
+  --data-path data/train_dataset.csv \
   --k-values 5 10 15 20 25 30 35 40 45 50 \
   --gat-epochs 500 \
   --rl-epochs 50 \
@@ -97,7 +97,7 @@ Evaluates saved checkpoints across candidate pool multipliers (`c`) and inferenc
 
 ```bash
 python validate.py \
-  --data-path data/Email.csv \
+  --data-path data/val_dataset.csv \
   --candidate-multipliers 2 3 4 5 6 7 8 \
   --hybrid-weights 0.0 0.2 0.4 \
   --val-runs 5 \
@@ -117,7 +117,7 @@ Run with the configuration selected by `validate.py`:
 
 ```bash
 python test.py \
-  --data-path data/Email.csv \
+  --data-path data/test_dataset.csv \
   --use-val-config \
   --runs 1 \
   --mc-iterations 5000 \
@@ -128,7 +128,7 @@ Or specify parameters directly (e.g., pure deterministic PPO with `omega = 0.0`)
 
 ```bash
 python test.py \
-  --data-path data/Email.csv \
+  --data-path data/test_dataset.csv \
   --k-values 5 10 15 20 25 30 35 40 45 50 \
   --candidate-multiplier 6 \
   --hybrid-weight 0.0 \

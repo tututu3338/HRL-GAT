@@ -262,7 +262,7 @@ def save_training_artifacts(cfg, dataset_name, k, best_seeds, best_influence, be
 def parse_args():
     cfg = Config()
     parser = argparse.ArgumentParser(description="Train HRL-GAT (GAT pretraining + ECMR + PPO).")
-    parser.add_argument("--data-path", default=cfg.data_path, help="Path to edge-list CSV file.")
+    parser.add_argument("--data-path", default=cfg.data_path, help="Path to train dataset edge-list CSV file.")
     parser.add_argument("--save-dir", default=cfg.save_dir, help="Directory for model checkpoints.")
     parser.add_argument("--results-dir", default=cfg.results_dir, help="Directory for training logs.")
     parser.add_argument(

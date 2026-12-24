@@ -123,7 +123,7 @@ def evaluate_model(env, node_embeddings, cfg, k_seeds, candidate_multiplier, hyb
 def parse_args():
     cfg = Config()
     parser = argparse.ArgumentParser(description="Evaluate trained HRL-GAT models under WIC Monte Carlo simulation.")
-    parser.add_argument("--data-path", default=cfg.data_path, help="Path to edge-list CSV file.")
+    parser.add_argument("--data-path", default="data/test_dataset.csv", help="Path to test dataset edge-list CSV file.")
     parser.add_argument("--save-dir", default=cfg.save_dir, help="Directory containing checkpoints.")
     parser.add_argument("--results-dir", default=cfg.results_dir, help="Directory to save test results.")
     parser.add_argument(

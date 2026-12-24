@@ -42,7 +42,7 @@ def load_pretrained_gat(cfg, features, edge_index, device):
 def parse_args():
     cfg = Config()
     parser = argparse.ArgumentParser(description="Validate HRL-GAT checkpoints and inference hyperparameters.")
-    parser.add_argument("--data-path", default=cfg.data_path, help="Path to edge-list CSV file.")
+    parser.add_argument("--data-path", default="data/val_dataset.csv", help="Path to validation dataset edge-list CSV file.")
     parser.add_argument("--save-dir", default=cfg.save_dir, help="Directory containing checkpoints.")
     parser.add_argument("--results-dir", default=cfg.results_dir, help="Directory to store validation outputs.")
     parser.add_argument(
