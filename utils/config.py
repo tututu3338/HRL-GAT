@@ -5,7 +5,7 @@ from typing import List, Optional
 @dataclass
 class Config:
     # Path configuration
-    data_path: str = "data/Email.csv"
+    data_path: str = "data/train_dataset.csv"
     save_dir: str = "checkpoints"
     results_dir: str = "results"
 
