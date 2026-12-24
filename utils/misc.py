@@ -1,11 +1,15 @@
-import torch
-import numpy as np
-import random
 import os
+import random
+
+import numpy as np
+import torch
 
 
-def setup_device():
-    device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
+def setup_device(preferred=None):
+    if preferred is not None:
+        device = torch.device(preferred)
+    else:
+        device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     print(f"Using device: {device}")
     return device
 

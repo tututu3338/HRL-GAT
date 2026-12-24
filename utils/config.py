@@ -1,31 +1,46 @@
+from dataclasses import dataclass, field
+from typing import List, Optional
+
+
+@dataclass
 class Config:
-    def __init__(self):
-        # Path configuration
-        self.data_path = 'data/Email.csv'
-        self.save_dir = 'checkpoints'
-        self.results_dir = 'results'
-        
-        # GAT configuration
-        self.embedding_dim = 64
-        self.hidden_dim = 128
-        self.gat_heads = 8
-        self.gat_epochs = 500
-        self.lambda_smooth = 0.1       # Smoothing loss weight
-        
-        # RL configuration
-        self.k_seeds = 50              # Maximum seed budget
-        self.candidate_multiplier = 6  # Candidate pool multiplier c 
-        self.rl_epochs = 50            # Number of training episodes
-        self.batch_size = 64
-        self.lr = 3e-4
-        self.gamma = 0.99              # Discount factor
-        self.gae_lambda = 0.95         # GAE lambda
-        self.clip_ratio = 0.2          # PPO clip epsilo
-        self.max_grad_norm = 0.5
-        self.temperature = 0.5         # Action sampling temperature
-        self.heuristic_weight = 0.4    # Initial heuristic weight for hybrid strategy
-        
-        # PPO-specific
-        self.ppo_epochs = 4            # Number of PPO update epochs per trajectory
-        self.entropy_coef = 0.01       # Entropy regularization coefficient η
-        self.value_coef = 0.5          # Value loss coefficient β
+    # Path configuration
+    data_path: str = "data/Email.csv"
+    save_dir: str = "checkpoints"
+    results_dir: str = "results"
+
+    # Reproducibility & device
+    seed: int = 42
+    device: Optional[str] = None
+
+    # GAT pretraining configuration
+    embedding_dim: int = 64
+    hidden_dim: int = 128
+    gat_heads: int = 8
+    gat_epochs: int = 500
+    gat_lr: float = 1e-3
+    lambda_smooth: float = 0.1
+
+    # RL / PPO configuration
+    k_values: List[int] = field(default_factory=lambda: list(range(5, 51, 5)))
+    candidate_multiplier: int = 6
+    rl_epochs: int = 50
+    batch_size: int = 64
+    lr: float = 3e-4
+    gamma: float = 0.99
+    gae_lambda: float = 0.95
+    clip_ratio: float = 0.2
+    max_grad_norm: float = 0.5
+    temperature: float = 0.5
+    heuristic_weight: float = 0.4
+    ppo_epochs: int = 4
+    entropy_coef: float = 0.01
+    value_coef: float = 0.5
+
+    # Simulation counts for train / validate / test
+    train_mc_iterations: int = 10
+    val_every: int = 10
+    val_runs: int = 5
+    val_mc_iterations: int = 500
+    test_runs: int = 1
+    test_mc_iterations: int = 5000
